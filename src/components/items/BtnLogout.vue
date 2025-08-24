@@ -1,0 +1,19 @@
+<template>
+    <button @click="logout" class="btn-danger">
+        <slot></slot>
+    </button>
+</template>
+<script setup>
+import http from '@/http';
+import router from '@/router';
+import { useMessageStore } from '@/stores/pinia/messageStore';
+const store = useMessageStore()
+async function logout(){
+    await http.post('/user/logout').then(response=>{
+        console.log('logout');
+    });
+    await store.clear()
+    await router.push('/login');
+    // await localStorage.removeItem('token');
+}
+</script>
