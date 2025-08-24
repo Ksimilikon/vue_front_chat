@@ -11,6 +11,7 @@ import { AuthMiddleware } from '@/stores/AuthMiddleware';
 
 import ListConversation from '@/components/Messendger/ListConversation.vue';
 import DialogArea from '@/components/Messendger/DialogArea.vue';
+import { connect } from '@/stores/websocketMsg';
 
 // watch();
 onMounted(async ()=>{
@@ -19,6 +20,7 @@ onMounted(async ()=>{
     // if(! await isAuth()){
     //     router.push('/login');
     // }
+    await connect()
 });
 </script>
 <style scoped>
